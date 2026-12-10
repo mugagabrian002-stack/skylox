@@ -1,0 +1,155 @@
+{
+  "name": "HealthProfile",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string",
+      "description": "Person's full name as it appears on their card"
+    },
+    "health_id": {
+      "type": "string",
+      "description": "Unique Ubuzima ID, e.g. UBZ-RW-8F2K-91QD"
+    },
+    "national_id": {
+      "type": "string",
+      "description": "Rwandan national ID number"
+    },
+    "date_of_birth": {
+      "type": "string",
+      "description": "Date of birth (YYYY-MM-DD)"
+    },
+    "sex": {
+      "type": "string",
+      "enum": [
+        "female",
+        "male",
+        "other"
+      ],
+      "enumColors": [
+        "pink",
+        "blue",
+        "purple"
+      ]
+    },
+    "phone": {
+      "type": "string"
+    },
+    "district": {
+      "type": "string"
+    },
+    "sector": {
+      "type": "string"
+    },
+    "blood_group": {
+      "type": "string",
+      "enum": [
+        "unknown",
+        "A+",
+        "A-",
+        "B+",
+        "B-",
+        "AB+",
+        "AB-",
+        "O+",
+        "O-"
+      ],
+      "enumColors": [
+        "gray",
+        "red",
+        "red",
+        "red",
+        "red",
+        "red",
+        "red",
+        "red",
+        "red"
+      ]
+    },
+    "allergies": {
+      "type": "string",
+      "description": "Comma separated list of allergies"
+    },
+    "conditions": {
+      "type": "string",
+      "description": "Comma separated list of existing conditions"
+    },
+    "medications": {
+      "type": "string",
+      "description": "Comma separated list of current medications"
+    },
+    "emergency_contacts": {
+      "type": "array",
+      "description": "People to call in an emergency",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "relationship": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "medical_notes": {
+      "type": "string",
+      "description": "Extra medical notes shared only with consent"
+    },
+    "consent_extended": {
+      "type": "boolean",
+      "description": "Patient allows authorized clinicians to see notes and update the record"
+    },
+    "verified": {
+      "type": "boolean"
+    },
+    "verified_by": {
+      "type": "string",
+      "description": "Facility that verified the information"
+    },
+    "verified_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "full_name",
+    "health_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

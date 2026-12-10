@@ -1,0 +1,90 @@
+{
+  "name": "AdminNotification",
+  "type": "object",
+  "description": "An in-app notice routed to the person who needs it: the inviter of a new member, or the national administrators for security events.",
+  "properties": {
+    "kind": {
+      "type": "string",
+      "enum": [
+        "facility_admin_joined",
+        "clinician_joined",
+        "break_glass",
+        "credential_submitted"
+      ],
+      "enumColors": [
+        "purple",
+        "blue",
+        "red",
+        "yellow"
+      ],
+      "default": "clinician_joined"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "facility_id": {
+      "type": "string"
+    },
+    "facility_name": {
+      "type": "string"
+    },
+    "role_title": {
+      "type": "string"
+    },
+    "verification_status": {
+      "type": "string"
+    },
+    "detail": {
+      "type": "string"
+    },
+    "invite_id": {
+      "type": "string"
+    },
+    "recipient_id": {
+      "type": "string",
+      "description": "App user who should see this notice. Empty means every national administrator"
+    },
+    "recipient_email": {
+      "type": "string"
+    },
+    "read": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "kind"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.recipient_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

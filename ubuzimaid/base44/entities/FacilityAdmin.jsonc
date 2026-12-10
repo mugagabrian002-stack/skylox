@@ -1,0 +1,60 @@
+{
+  "name": "FacilityAdmin",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "App user who administers the facility"
+    },
+    "email": {
+      "type": "string"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "facility_id": {
+      "type": "string",
+      "description": "Health database facility id this person administers"
+    },
+    "facility_name": {
+      "type": "string"
+    },
+    "assigned_by": {
+      "type": "string",
+      "description": "National administrator who granted this assignment"
+    }
+  },
+  "required": [
+    "user_id",
+    "facility_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

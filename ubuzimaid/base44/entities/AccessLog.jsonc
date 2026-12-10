@@ -1,0 +1,95 @@
+{
+  "name": "AccessLog",
+  "type": "object",
+  "properties": {
+    "profile_id": {
+      "type": "string"
+    },
+    "profile_owner_id": {
+      "type": "string",
+      "description": "User id of the person whose record was opened"
+    },
+    "profile_name": {
+      "type": "string"
+    },
+    "health_id": {
+      "type": "string"
+    },
+    "accessed_by_id": {
+      "type": "string"
+    },
+    "accessed_by_name": {
+      "type": "string"
+    },
+    "facility_name": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string",
+      "enum": [
+        "emergency",
+        "consultation",
+        "verification",
+        "pharmacy",
+        "other"
+      ],
+      "enumColors": [
+        "red",
+        "blue",
+        "green",
+        "purple",
+        "gray"
+      ]
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "view",
+        "verify",
+        "update"
+      ],
+      "enumColors": [
+        "gray",
+        "green",
+        "blue"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "profile_id",
+    "profile_owner_id",
+    "action"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.profile_owner_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

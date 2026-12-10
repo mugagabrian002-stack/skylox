@@ -1,0 +1,80 @@
+{
+  "name": "EmergencyAccess",
+  "type": "object",
+  "description": "Break-glass grant: one clinician, one patient, a stated reason and a short expiry. Every grant is logged and notified for review.",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Clinician who broke the glass"
+    },
+    "clinician_name": {
+      "type": "string"
+    },
+    "role_title": {
+      "type": "string"
+    },
+    "profile_id": {
+      "type": "string"
+    },
+    "facility_id": {
+      "type": "string"
+    },
+    "facility_name": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "expires_at": {
+      "type": "string"
+    },
+    "reviewed_by": {
+      "type": "string"
+    },
+    "reviewed_at": {
+      "type": "string"
+    },
+    "review_outcome": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "justified",
+        "not_justified"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "pending"
+    }
+  },
+  "required": [
+    "user_id",
+    "profile_id",
+    "reason",
+    "expires_at"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

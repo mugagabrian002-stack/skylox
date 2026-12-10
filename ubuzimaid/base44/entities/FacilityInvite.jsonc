@@ -1,0 +1,108 @@
+{
+  "name": "FacilityInvite",
+  "type": "object",
+  "properties": {
+    "token_hash": {
+      "type": "string",
+      "description": "SHA-256 of the invite token. The raw token is never stored"
+    },
+    "kind": {
+      "type": "string",
+      "description": "What the link grants: administration of the facility, or staff access as a health worker",
+      "enum": [
+        "facility_admin",
+        "clinician"
+      ],
+      "enumColors": [
+        "purple",
+        "blue"
+      ],
+      "default": "facility_admin"
+    },
+    "role_title": {
+      "type": "string",
+      "description": "For a health worker invite, the role the person is approved with",
+      "enum": [
+        "doctor",
+        "nurse",
+        "midwife",
+        "pharmacist",
+        "emergency_responder",
+        "lab_technician",
+        "other"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "blue",
+        "purple",
+        "red",
+        "yellow",
+        "gray"
+      ]
+    },
+    "facility_id": {
+      "type": "string",
+      "description": "Health database facility the invite belongs to"
+    },
+    "facility_name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string",
+      "description": "When set, only this signed-in account can use the link"
+    },
+    "expires_at": {
+      "type": "string",
+      "description": "The link stops working at this moment"
+    },
+    "used_at": {
+      "type": "string"
+    },
+    "used_by": {
+      "type": "string",
+      "description": "App user who redeemed the link"
+    },
+    "created_by": {
+      "type": "string",
+      "description": "Email of the administrator who issued the link"
+    },
+    "created_by_id": {
+      "type": "string",
+      "description": "App user id of the issuer: the notice on acceptance goes to this person"
+    },
+    "revoked_at": {
+      "type": "string"
+    },
+    "revoked_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "token_hash",
+    "facility_id",
+    "expires_at"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

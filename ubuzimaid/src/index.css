@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 7% 97%;
+    --foreground: 0 0% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
+    --primary: 357 79% 47%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 8% 92%;
+    --secondary-foreground: 0 0% 14%;
+    --muted: 240 6% 95%;
+    --muted-foreground: 0 0% 42%;
+    --accent: 0 70% 97%;
+    --accent-foreground: 357 70% 34%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 8% 90%;
+    --input: 240 8% 88%;
+    --ring: 357 79% 47%;
+    --chart-1: 357 79% 47%;
+    --chart-2: 0 0% 16%;
+    --chart-3: 40 45% 56%;
+    --chart-4: 0 0% 55%;
+    --chart-5: 0 65% 70%;
+    --radius: 0.9rem;
+    --font-heading: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-primary: 357 79% 47%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 70% 97%;
+    --sidebar-accent-foreground: 357 70% 34%;
+    --sidebar-border: 240 8% 90%;
+    --sidebar-ring: 357 79% 47%;
+    --ink: 0 0% 8%;
+    --ink-soft: 0 0% 14%;
+    --ink-foreground: 0 0% 100%;
+    --ink-muted: 0 0% 68%;
+    --line: 240 8% 91%;
+    --success: 152 52% 32%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 82% 45%;
+    --warning-foreground: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 11%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 11%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 357 80% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 68%;
+    --accent: 0 0% 18%;
+    --accent-foreground: 0 0% 96%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 357 80% 55%;
+    --chart-1: 357 80% 55%;
+    --chart-2: 0 0% 88%;
+    --chart-3: 40 45% 60%;
+    --chart-4: 0 0% 60%;
+    --chart-5: 0 65% 70%;
+    --sidebar-background: 0 0% 9%;
+    --sidebar-foreground: 0 0% 96%;
+    --sidebar-primary: 357 80% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 16%;
+    --sidebar-accent-foreground: 0 0% 96%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 357 80% 55%;
+    --ink: 0 0% 6%;
+    --ink-soft: 0 0% 12%;
+    --ink-foreground: 0 0% 98%;
+    --ink-muted: 0 0% 62%;
+    --line: 0 0% 20%;
+    --success: 152 45% 58%;
+    --success-foreground: 0 0% 8%;
+    --warning: 40 80% 62%;
+    --warning-foreground: 0 0% 10%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Phones: form fields at 16px so iOS never zooms into a focused input. */
+  @media (max-width: 640px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+}
+
+/* Printing a CR80 card: only the card leaves the page. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  @page {
+    margin: 12mm;
+  }
+}

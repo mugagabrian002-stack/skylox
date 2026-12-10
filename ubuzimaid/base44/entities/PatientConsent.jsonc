@@ -1,0 +1,56 @@
+{
+  "name": "PatientConsent",
+  "type": "object",
+  "description": "The patient's sharing preferences for the longitudinal record. One record per profile; read and written only by server functions.",
+  "properties": {
+    "profile_id": {
+      "type": "string",
+      "description": "Health database profile these preferences belong to"
+    },
+    "clinical_sharing": {
+      "type": "boolean",
+      "description": "Allow approved clinicians to open the clinical record",
+      "default": true
+    },
+    "cross_facility": {
+      "type": "boolean",
+      "description": "Allow facilities other than the treating one to open the record",
+      "default": true
+    },
+    "emergency_sharing": {
+      "type": "boolean",
+      "description": "Mirror of the public emergency-summary consent"
+    },
+    "updated_by": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "profile_id"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
